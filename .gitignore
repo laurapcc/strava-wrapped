@@ -1,0 +1,10 @@
+.claude/
+.DS_Store
+# Exports de Strava: datos personales, nunca al repo
+*.zip
+*.csv
+*.gpx
+*.fit
+*.tcx
+*.gz
+export_*/

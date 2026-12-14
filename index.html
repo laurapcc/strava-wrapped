@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tu año en movimiento</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="home">
+    <div class="home-card">
+      <p class="eyebrow">Tu resumen anual, sin suscripción</p>
+      <h1>Tu año<br>en <span>movimiento</span></h1>
+      <label id="drop" class="drop" tabindex="0">
+        <input id="file" type="file" accept=".zip,.csv" hidden>
+        <strong>Arrastra aquí tu export de Strava</strong>
+        <small>El .zip, la carpeta descomprimida o el activities.csv</small>
+        <span class="btn">Elegir archivo</span>
+      </label>
+      <div class="row">
+        <label class="link">Elegir carpeta<input id="folder" type="file" webkitdirectory hidden></label>
+        <button id="demo" class="link">Ver una demo con datos inventados</button>
+      </div>
+      <p id="status" role="status"></p>
+      <details>
+        <summary>¿Cómo consigo mi export?</summary>
+        <ol>
+          <li>Abre la <a href="https://www.strava.com/athlete/download_my_account" target="_blank" rel="noopener noreferrer">página de descarga de Strava</a> (o ve a <b>Ajustes</b> → <b>Mi cuenta</b>).</li>
+          <li>En «Descargar o eliminar tu cuenta» pulsa <b>Empezar</b>.</li>
+          <li>En el paso 2, <b>Solicitar tu archivo</b>. <em>No toques el paso 3</em> (borra la cuenta).</li>
+          <li>Te llegará un email con el .zip (puede tardar unas horas).</li>
+        </ol>
+      </details>
+      <p class="privacy">🔒 Todo se procesa en tu navegador. Tus datos no salen de tu ordenador.</p>
+    </div>
+  </main>
+
+  <section id="story" hidden aria-label="Tu resumen del año">
+    <div class="bg"><i></i><i></i><i></i></div>
+    <header>
+      <div id="progress"></div>
+      <div class="controls">
+        <select id="year" aria-label="Año"></select>
+        <span class="spacer"></span>
+        <button id="pause" aria-label="Pausar">❚❚</button>
+        <button id="close" aria-label="Cerrar">✕</button>
+      </div>
+    </header>
+    <div id="stage" aria-live="polite"></div>
+    <button id="prev" class="nav" aria-label="Anterior">‹</button>
+    <button id="next" class="nav" aria-label="Siguiente">›</button>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+  </section>
+
+  <script src="js/zip.js"></script>
+  <script src="js/parse.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/slides.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
